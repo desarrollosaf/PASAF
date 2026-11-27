@@ -17,7 +17,7 @@ RUN npx ng build \
 # Etapa 2: servir los archivos con nginx
 FROM nginx:alpine
 
-COPY --from=build /app/dist/PASaf/browser /usr/share/nginx/html/saf26
+COPY --from=build /app/dist/PASaf/browser /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
