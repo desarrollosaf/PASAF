@@ -1,0 +1,62 @@
+<div #raiz class="avisos listo" [style.--av-espera]="espera() + 'ms'"
+  (mouseenter)="entrar()" (focusin)="entrar()" (mouseleave)="salir()" (focusout)="salir()">
+
+  <div class="av-tabs" role="tablist" aria-label="Temas de los avisos">
+    @for (t of temas(); track t.tema; let g = $index) {
+      <button #pestana type="button" role="tab" [id]="'av-tab-' + g" [attr.aria-controls]="'av-panel-' + g"
+        [attr.aria-selected]="g === grupo()" [tabIndex]="g === grupo() ? 0 : -1"
+        (click)="elegir(g)" (keydown)="teclaEnPestana($event, g)">
+        {{ t.tema }} <span>{{ t.avisos.length }}</span>
+      </button>
+    }
+  </div>
+
+  @for (t of temas(); track t.tema; let g = $index) {
+    <div class="av-panel" role="tabpanel" [id]="'av-panel-' + g" [attr.aria-labelledby]="'av-tab-' + g" [hidden]="g !== grupo()">
+      <h3 class="av-tema">{{ t.tema }}</h3>
+      <div class="av-grid">
+        <div class="av-escena oscuro" [attr.aria-live]="enPausa() ? 'polite' : 'off'">
+          @for (a of t.avisos; track a.titulo; let i = $index) {
+            @let activa = g === grupo() && i === actual();
+            <div class="av-lamina" [hidden]="!activa" [class.animar]="activa && !reducir" [class.entra]="activa && !reducir">
+              <span class="av-top">
+                <span class="bento-ico"><app-icono [nombre]="a.icono" [grosor]="1.3" /></span>
+                <span class="av-cat">{{ a.categoria }}</span>
+              </span>
+              <span class="av-bot">
+                <a class="av-liga" [href]="a.url" [attr.target]="a.externo ? '_blank' : null" [attr.rel]="a.externo ? 'noopener' : null">
+                  <strong>{{ a.titulo }}</strong>
+                  @if (a.externo) { <span class="vh"> (se abre en pestaña nueva)</span> }
+                </a>
+                <span class="av-desc">{{ a.descripcion }}</span>
+                <span class="av-ver">{{ a.accion }} <app-icono nombre="flecha-derecha" [grosor]="2" /></span>
+                @if (a.extra; as extra) {
+                  <a class="av-extra" [href]="extra.url" target="_blank" rel="noopener">{{ extra.texto }}<span class="vh"> (se abre en pestaña nueva)</span></a>
+                }
+              </span>
+            </div>
+          }
+          <div class="av-controles">
+            <button type="button" aria-label="Aviso anterior" (click)="mostrar(actual() - 1)"><app-icono nombre="anterior" /></button>
+            <button type="button" aria-label="Aviso siguiente" (click)="mostrar(actual() + 1)"><app-icono nombre="siguiente" /></button>
+            <button type="button" data-pausa [attr.aria-pressed]="enPausa()" (click)="alternarPausa()"
+              [attr.aria-label]="enPausa() ? 'Reanudar el cambio automático de avisos' : 'Pausar el cambio automático de avisos'">
+              <app-icono nombre="pausar" clase="i-pausar" /><app-icono nombre="reanudar" clase="i-reanudar" />
+            </button>
+            <span class="av-cuenta">{{ actual() + 1 }} de {{ t.avisos.length }}</span>
+          </div>
+        </div>
+
+        <ol class="av-lista" [attr.aria-label]="'Avisos de ' + t.tema">
+          @for (a of t.avisos; track a.titulo; let i = $index) {
+            <li>
+              <button type="button" [attr.aria-current]="g === grupo() && i === actual() ? 'true' : null" (click)="mostrar(i, true)">
+                <span class="av-num" aria-hidden="true">{{ i + 1 }}</span><span>{{ a.titulo }}</span><span class="av-marca">En pantalla</span>
+              </button>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  }
+</div>

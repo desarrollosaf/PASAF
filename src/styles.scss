@@ -1,1 +1,6 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales del portal SAF.
+   El diseño completo vive en styles/portal.css (copiado del portal original, sin cambios). */
+@use 'styles/portal';
+
+/* El componente raíz no debe agregar una caja extra alrededor del encabezado y el pie */
+app-root { display: block; }

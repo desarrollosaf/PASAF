@@ -1,0 +1,68 @@
+<header class="encabezado" [class.desplazado]="desplazado()">
+  <div class="barra">
+    <a class="marca" routerLink="/" aria-label="Inicio, Secretaría de Administración y Finanzas">
+      <span class="lockup">
+        <img class="lockup-congreso" src="saf/img/congreso.svg" alt="Congreso del Estado de México" width="129" height="48">
+        <span class="lockup-sep" aria-hidden="true"></span>
+        <img class="lockup-dep" src="saf/img/saf.svg" alt="SAF, Secretaría de Administración y Finanzas" width="161" height="28">
+      </span>
+    </a>
+
+    <nav class="principal" aria-label="Navegación principal">
+      <ul>
+        <li>
+          <a routerLink="/" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+        </li>
+        <li #itemSubmenu (keydown.escape)="escapeEnSubmenu()">
+          <button #botonSubmenu type="button" [attr.aria-expanded]="submenuAbierto()" aria-controls="sub-acerca" (click)="alternarSubmenu()">
+            Acerca de la Secretaría <span class="flecha" aria-hidden="true"></span>
+          </button>
+          <ul class="submenu" id="sub-acerca" [hidden]="!submenuAbierto()">
+            @for (e of acercaDe; track e.url) {
+              <li><a [href]="e.url">{{ e.texto }}</a></li>
+            }
+          </ul>
+        </li>
+        @for (e of secciones; track e.url) {
+          <li><ng-container *ngTemplateOutlet="liga; context: { $implicit: e }" /></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="acciones">
+      <button class="icono" type="button" aria-haspopup="dialog" aria-controls="cajon" (click)="abrirCajon()">
+        <app-icono nombre="menu" [grosor]="2" /><span class="txt">Menú</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Menú para pantallas angostas: las mismas secciones -->
+<dialog #cajon class="cajon" id="cajon" aria-labelledby="cajonTitulo" (click)="clicEnCajon($event)">
+  <div class="cajon-cab">
+    <h2 id="cajonTitulo">Menú</h2>
+    <button class="cerrar" type="button" data-cerrar>Cerrar <span aria-hidden="true">✕</span></button>
+  </div>
+  <nav class="cajon-secciones" aria-label="Todas las secciones">
+    <a routerLink="/" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <details open>
+      <summary>Acerca de la Secretaría</summary>
+      <ul>
+        @for (e of acercaDe; track e.url) {
+          <li><a [href]="e.url">{{ e.texto }}</a></li>
+        }
+      </ul>
+    </details>
+    @for (e of secciones; track e.url) {
+      <ng-container *ngTemplateOutlet="liga; context: { $implicit: e }" />
+    }
+  </nav>
+</dialog>
+
+<ng-template #liga let-e>
+  @if (e.externo) {
+    <a [href]="e.url" target="_blank" rel="noopener">{{ e.texto }}<span class="vh"> (se abre en pestaña nueva)</span></a>
+  } @else {
+    <a [href]="e.url">{{ e.texto }}</a>
+  }
+</ng-template>

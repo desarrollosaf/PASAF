@@ -1,0 +1,33 @@
+<form class="buscador" role="search" autocomplete="off" (submit)="alEnviar($event)">
+  <label for="q">Encuentra de manera fácil y rápida la información que necesitas.</label>
+  <div class="caja">
+    <input id="q" type="search" placeholder="Por ejemplo: cuenta pública, proveedores, ética"
+      role="combobox" aria-controls="resultados" aria-autocomplete="list"
+      [attr.aria-expanded]="visible()"
+      [attr.aria-activedescendant]="visible() && activo() >= 0 ? 'res-' + activo() : null"
+      [value]="consulta()"
+      (input)="alEscribir($any($event.target).value)"
+      (focus)="alEnfocar()"
+      (keydown)="alTeclear($event)">
+    <button type="submit">Buscar</button>
+  </div>
+
+  <div class="resultados" id="resultados" role="listbox" aria-label="Resultados de búsqueda" [class.visible]="visible()">
+    @if (visible()) {
+      @for (grupo of grupos(); track grupo.nombre) {
+        <div class="grupo-res">{{ grupo.nombre }}</div>
+        @for (r of grupo.entradas; track r.indice) {
+          <a role="option" [id]="'res-' + r.indice" [href]="r.entrada.u" [class.activo]="r.indice === activo()"
+            [attr.target]="r.entrada.n ? '_blank' : null" [attr.rel]="r.entrada.n ? 'noopener' : null">
+            <span>{{ r.entrada.t }}<small>{{ r.entrada.g }}{{ r.entrada.n ? ' · se abre en pestaña nueva' : '' }}</small></span>
+            @if (r.entrada.e) {
+              <span class="tipo" [class.tipo-pdf]="r.entrada.e === 'PDF'" [class.tipo-sistema]="r.entrada.e === 'Sistema'">{{ r.entrada.e }}</span>
+            }
+          </a>
+        }
+      } @empty {
+        <div class="vacio">No hay secciones, personas ni documentos con ese término. Prueba con otra palabra o revisa el menú.</div>
+      }
+    }
+  </div>
+</form>

@@ -1,0 +1,73 @@
+<!-- ======= Portada: buscador y accesos frecuentes ======= -->
+<section class="hero" aria-label="Portada">
+  <div class="hero-info">
+    <h1 class="hero-logo"><img src="saf/img/saf.svg" alt="Secretaría de Administración y Finanzas" width="345" height="60"></h1>
+    <app-buscador />
+    <div class="frecuentes">
+      <span>Accesos frecuentes:</span>
+      @for (e of frecuentes; track e.url) {
+        <a [href]="e.url" [attr.target]="e.externo ? '_blank' : null" [attr.rel]="e.externo ? 'noopener' : null">
+          {{ e.texto }}@if (e.externo) {<span class="vh"> (se abre en pestaña nueva)</span>}
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ======= Avisos (antes: slider) ======= -->
+<section class="seccion" aria-labelledby="avisos-titulo">
+  <div class="max">
+    <div class="sec-cab"><div>
+      <h2 class="titulo" id="avisos-titulo">Avisos y contenidos de interés</h2>
+      <p class="bajada">Campañas, materiales y fechas que la Secretaría difunde a la comunidad institucional.</p>
+    </div></div>
+    <app-avisos [temas]="avisos" [espera]="7000" />
+  </div>
+</section>
+
+<!-- ======= Servicios y sistemas ======= -->
+<section class="seccion" id="servicios" aria-labelledby="sv-titulo">
+  <div class="max">
+    <div class="centro">
+      <h2 class="titulo" id="sv-titulo">Servicios y sistemas</h2>
+      <p class="bajada">Los accesos del portal.</p>
+    </div>
+    <ul class="sv-sistemas">
+      @for (s of servicios; track s.url) {
+        <li>
+          <a class="sv-sistema" [href]="s.url" [attr.target]="s.externo ? '_blank' : null" [attr.rel]="s.externo ? 'noopener' : null">
+            <span class="sv-ico"><app-icono [nombre]="s.icono" /></span>
+            <strong>{{ s.titulo }}</strong>
+            @if (s.externo) {
+              <app-icono nombre="externo" clase="ext" /><span class="vh"> (se abre en pestaña nueva)</span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- ======= Accesos institucionales ======= -->
+<section class="seccion" aria-labelledby="rc-titulo">
+  <div class="max">
+    <div class="rc-grid">
+      <div class="rc-panel">
+        <span class="sv-ico"><app-icono nombre="edificio" /></span>
+        <h2 id="rc-titulo">Accesos institucionales</h2>
+        <p>Evaluación, privacidad, ética, transparencia y correo electrónico.</p>
+      </div>
+      <ul class="rc-lista">
+        @for (a of institucionales; track a.url) {
+          <li>
+            <a class="rc-fila" [href]="a.url" [attr.target]="a.externo ? '_blank' : null" [attr.rel]="a.externo ? 'noopener' : null">
+              <span class="rc-ico"><app-icono [nombre]="a.icono" /></span>
+              <span class="rc-txt"><strong>{{ a.titulo }}</strong>@if (a.externo) {<span class="vh"> (se abre en pestaña nueva)</span>}</span>
+              @if (a.externo) { <app-icono nombre="externo" clase="ext" /> }
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
