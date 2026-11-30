@@ -23,7 +23,7 @@ export const TRANSPARENCIA: Bloque[] = [
   {
     tipo: 'documentos',
     documentos: [
-      { titulo: 'Verificación Virtual INFOEM', url: '/transparencia/verificacion-infoem', tipo: 'Página', mismaPestana: true },
+      { titulo: 'Verificación Virtual INFOEM', url: 'trans_rev.html', ruta: '/transparencia/verificacion-infoem', tipo: 'Página' },
     ],
   },
 ];

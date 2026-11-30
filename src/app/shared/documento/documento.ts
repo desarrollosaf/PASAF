@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Documento } from '../../core/models/portal';
 
 /**
@@ -9,11 +10,15 @@ import { Documento } from '../../core/models/portal';
  */
 @Component({
   selector: 'li[appDocumento]',
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span>{{ doc().titulo }}</span>
     <span class="tipo" [class.tipo-pdf]="tipo() === 'PDF'">{{ tipo() }}</span>
-    @if (!doc().url) {
+    @if (doc().ruta) {
+      <!-- Página ya migrada a Angular: navega sin recargar -->
+      <a class="btn" [routerLink]="doc().ruta">Ver<span class="vh">: {{ doc().titulo }}</span></a>
+    } @else if (!doc().url) {
       <!-- Sin enlace: solo se lista -->
     } @else if (doc().mismaPestana) {
       <a class="btn" [href]="doc().url">Ver<span class="vh">: {{ doc().titulo }}</span></a>

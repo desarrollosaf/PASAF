@@ -33,6 +33,8 @@ export interface Documento {
   url?: string;
   /** Etiqueta que se muestra junto al título (por omisión 'PDF') */
   tipo?: string;
+  /** Página ya migrada a Angular: el botón «Ver» navega con routerLink a esta ruta (en la misma pestaña) */
+  ruta?: string;
   /** true = se abre en la misma pestaña */
   mismaPestana?: boolean;
 }
