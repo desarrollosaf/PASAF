@@ -75,14 +75,25 @@
       <ul class="rc-lista">
         @for (a of institucionales; track a.url) {
           <li>
-            <a class="rc-fila" [href]="a.url" [attr.target]="a.externo ? '_blank' : null" [attr.rel]="a.externo ? 'noopener' : null">
-              <span class="rc-ico"><app-icono [nombre]="a.icono" /></span>
-              <span class="rc-txt"><strong>{{ a.titulo }}</strong>@if (a.externo) {<span class="vh"> (se abre en pestaña nueva)</span>}</span>
-              @if (a.externo) { <app-icono nombre="externo" clase="ext" /> }
-            </a>
+            @if (a.ruta) {
+              <!-- Página ya migrada a Angular: navega sin recargar -->
+              <a class="rc-fila" [routerLink]="a.ruta">
+                <ng-container *ngTemplateOutlet="filaInstitucional; context: { $implicit: a }" />
+              </a>
+            } @else {
+              <a class="rc-fila" [href]="a.url" [attr.target]="a.externo ? '_blank' : null" [attr.rel]="a.externo ? 'noopener' : null">
+                <ng-container *ngTemplateOutlet="filaInstitucional; context: { $implicit: a }" />
+              </a>
+            }
           </li>
         }
       </ul>
     </div>
   </div>
 </section>
+
+<ng-template #filaInstitucional let-a>
+  <span class="rc-ico"><app-icono [nombre]="a.icono" /></span>
+  <span class="rc-txt"><strong>{{ a.titulo }}</strong>@if (a.externo) {<span class="vh"> (se abre en pestaña nueva)</span>}</span>
+  @if (a.externo) { <app-icono nombre="externo" clase="ext" /> }
+</ng-template>
