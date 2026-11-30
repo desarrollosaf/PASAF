@@ -14,12 +14,12 @@
           <a routerLink="/" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
         </li>
         <li #itemSubmenu (keydown.escape)="escapeEnSubmenu()">
-          <button #botonSubmenu type="button" [attr.aria-expanded]="submenuAbierto()" aria-controls="sub-acerca" (click)="alternarSubmenu()">
+          <button #botonSubmenu type="button" [class.actual]="enAcercaDe()" [attr.aria-expanded]="submenuAbierto()" aria-controls="sub-acerca" (click)="alternarSubmenu()">
             Acerca de la Secretaría <span class="flecha" aria-hidden="true"></span>
           </button>
           <ul class="submenu" id="sub-acerca" [hidden]="!submenuAbierto()">
             @for (e of acercaDe; track e.url) {
-              <li><a [href]="e.url">{{ e.texto }}</a></li>
+              <li (click)="cerrarSubmenu()"><ng-container *ngTemplateOutlet="liga; context: { $implicit: e }" /></li>
             }
           </ul>
         </li>
@@ -30,7 +30,8 @@
     </nav>
 
     <div class="acciones">
-      <button class="icono" type="button" aria-haspopup="dialog" aria-controls="cajon" (click)="abrirCajon()">
+      <!-- id="abrirMenu": portal.css lo usa para mostrar este botón solo en pantallas angostas -->
+      <button class="icono" id="abrirMenu" type="button" aria-haspopup="dialog" aria-controls="cajon" (click)="abrirCajon()">
         <app-icono nombre="menu" [grosor]="2" /><span class="txt">Menú</span>
       </button>
     </div>
@@ -45,11 +46,11 @@
   </div>
   <nav class="cajon-secciones" aria-label="Todas las secciones">
     <a routerLink="/" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
-    <details open>
+    <details [open]="acercaDeDesplegado()">
       <summary>Acerca de la Secretaría</summary>
       <ul>
         @for (e of acercaDe; track e.url) {
-          <li><a [href]="e.url">{{ e.texto }}</a></li>
+          <li><ng-container *ngTemplateOutlet="liga; context: { $implicit: e }" /></li>
         }
       </ul>
     </details>
@@ -59,8 +60,11 @@
   </nav>
 </dialog>
 
+<!-- Enlace del menú: página migrada (routerLink), externa (pestaña nueva) o del portal anterior (href) -->
 <ng-template #liga let-e>
-  @if (e.externo) {
+  @if (e.ruta) {
+    <a [routerLink]="e.ruta" routerLinkActive ariaCurrentWhenActive="page">{{ e.texto }}</a>
+  } @else if (e.externo) {
     <a [href]="e.url" target="_blank" rel="noopener">{{ e.texto }}<span class="vh"> (se abre en pestaña nueva)</span></a>
   } @else {
     <a [href]="e.url">{{ e.texto }}</a>

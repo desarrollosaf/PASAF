@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, ElementRef, HostListener, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, HostListener, computed, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Enlace } from '../../core/models/portal';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { ACERCA_DE, SECCIONES } from '../../core/data/menu';
 import { Icono } from '../../shared/icono/icono';
 
 @Component({
@@ -13,20 +15,21 @@ import { Icono } from '../../shared/icono/icono';
   host: { style: 'display: contents' },
 })
 export class Encabezado {
-  readonly acercaDe: Enlace[] = [
-    { texto: 'Antecedentes', url: 'antecedentes.html' },
-    { texto: 'Filosofía', url: 'filosofia.html' },
-    { texto: 'Funciones', url: 'funciones.html' },
-    { texto: 'Directorio', url: 'directorio.html' },
-  ];
-  readonly secciones: Enlace[] = [
-    { texto: 'Unidades administrativas', url: 'u_admin.html' },
-    { texto: 'Marco Jurídico', url: 'm_juridico.html' },
-    { texto: 'Intranet', url: 'https://administracionyfinanzasplem.gob.mx/intranet/login', externo: true },
-  ];
+  readonly acercaDe = ACERCA_DE;
+  readonly secciones = SECCIONES;
 
   protected readonly desplazado = signal(false);
   protected readonly submenuAbierto = signal(false);
+
+  private readonly router = inject(Router);
+  private readonly url = toSignal(
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map(() => this.router.url)),
+    { initialValue: this.router.url },
+  );
+  /** «Acerca de la Secretaría» se marca cuando la página actual es una de sus subpáginas */
+  protected readonly enAcercaDe = computed(() => this.acercaDe.some((e) => e.ruta && this.url().startsWith(e.ruta)));
+  /** En el cajón, «Acerca de la Secretaría» aparece desplegado en la portada y en sus propias páginas (como en el portal anterior) */
+  protected readonly acercaDeDesplegado = computed(() => this.enAcercaDe() || this.url().split(/[?#]/)[0] === '/');
 
   private readonly botonSubmenu = viewChild.required<ElementRef<HTMLButtonElement>>('botonSubmenu');
   private readonly itemSubmenu = viewChild.required<ElementRef<HTMLLIElement>>('itemSubmenu');
@@ -41,6 +44,10 @@ export class Encabezado {
   /* ----- Submenú «Acerca de la Secretaría» ----- */
   protected alternarSubmenu(): void {
     this.submenuAbierto.update((v) => !v);
+  }
+
+  protected cerrarSubmenu(): void {
+    this.submenuAbierto.set(false);
   }
 
   protected escapeEnSubmenu(): void {

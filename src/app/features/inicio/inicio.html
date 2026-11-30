@@ -6,9 +6,13 @@
     <div class="frecuentes">
       <span>Accesos frecuentes:</span>
       @for (e of frecuentes; track e.url) {
-        <a [href]="e.url" [attr.target]="e.externo ? '_blank' : null" [attr.rel]="e.externo ? 'noopener' : null">
-          {{ e.texto }}@if (e.externo) {<span class="vh"> (se abre en pestaña nueva)</span>}
-        </a>
+        @if (e.ruta) {
+          <a [routerLink]="e.ruta">{{ e.texto }}</a>
+        } @else {
+          <a [href]="e.url" [attr.target]="e.externo ? '_blank' : null" [attr.rel]="e.externo ? 'noopener' : null">
+            {{ e.texto }}@if (e.externo) {<span class="vh"> (se abre en pestaña nueva)</span>}
+          </a>
+        }
       }
     </div>
   </div>
@@ -35,18 +39,29 @@
     <ul class="sv-sistemas">
       @for (s of servicios; track s.url) {
         <li>
-          <a class="sv-sistema" [href]="s.url" [attr.target]="s.externo ? '_blank' : null" [attr.rel]="s.externo ? 'noopener' : null">
-            <span class="sv-ico"><app-icono [nombre]="s.icono" /></span>
-            <strong>{{ s.titulo }}</strong>
-            @if (s.externo) {
-              <app-icono nombre="externo" clase="ext" /><span class="vh"> (se abre en pestaña nueva)</span>
-            }
-          </a>
+          @if (s.ruta) {
+            <!-- Página ya migrada a Angular: navega sin recargar -->
+            <a class="sv-sistema" [routerLink]="s.ruta">
+              <ng-container *ngTemplateOutlet="tarjetaServicio; context: { $implicit: s }" />
+            </a>
+          } @else {
+            <a class="sv-sistema" [href]="s.url" [attr.target]="s.externo ? '_blank' : null" [attr.rel]="s.externo ? 'noopener' : null">
+              <ng-container *ngTemplateOutlet="tarjetaServicio; context: { $implicit: s }" />
+            </a>
+          }
         </li>
       }
     </ul>
   </div>
 </section>
+
+<ng-template #tarjetaServicio let-s>
+  <span class="sv-ico"><app-icono [nombre]="s.icono" /></span>
+  <strong>{{ s.titulo }}</strong>
+  @if (s.externo) {
+    <app-icono nombre="externo" clase="ext" /><span class="vh"> (se abre en pestaña nueva)</span>
+  }
+</ng-template>
 
 <!-- ======= Accesos institucionales ======= -->
 <section class="seccion" aria-labelledby="rc-titulo">
