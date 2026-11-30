@@ -25,7 +25,7 @@ export const SERVICIOS: Acceso[] = [
 export const ACCESOS_INSTITUCIONALES: Acceso[] = [
   { icono: 'calendario-palomita', titulo: 'Programa Anual de Evaluación', url: 'pae.html', ruta: '/programa-anual-de-evaluacion' },
   { icono: 'escudo', titulo: 'Avisos de Privacidad', url: 'a_priv.html', ruta: '/avisos-de-privacidad' },
-  { icono: 'documento', titulo: 'Código de Ética', url: 'docs/cod_et/C_E.pdf', externo: true },
+  { icono: 'documento', titulo: 'Código de Ética', url: 'https://administracionyfinanzasplem.gob.mx/docs/cod_et/C_E.pdf', externo: true },
   { icono: 'ojo', titulo: 'Transparencia', url: 'trans.html', ruta: '/transparencia' },
   { icono: 'correo', titulo: 'Correo Electrónico', url: 'https://login.microsoftonline.com', externo: true },
   { icono: 'barras', titulo: 'Transparencia Financiera', url: 'https://administracionyfinanzasplem.gob.mx/transparenciafinanciera', externo: true },
