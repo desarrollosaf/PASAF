@@ -9,7 +9,7 @@ import { Icono } from '../../shared/icono/icono';
   template: `
     <footer class="pie-sitio">
       <div class="pie-cols">
-        <div class="pie-logo"><img src="saf/img/congreso.svg" alt="Congreso del Estado de México" width="150" height="56"></div>
+        <div class="pie-logo"><img src="saf/img/logo-animado.gif" alt="Congreso del Estado de México"></div>
         <p class="pie-dir">
           <strong>Secretaría de Administración y Finanzas</strong>Av. Independencia No. 102, Col. Centro, C.P. 50000<br>
           Toluca de Lerdo, Estado de México<br>Conmutador (722) 279-6400<br>&copy; 2021

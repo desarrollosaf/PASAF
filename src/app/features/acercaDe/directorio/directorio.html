@@ -9,17 +9,21 @@
     </div>
     <p class="conteo" aria-live="polite">{{ conteo() }}</p>
 
-    <ul class="personas">
-      @for (p of personas; track p.id) {
-        <li class="persona" [id]="p.id" [hidden]="!visibles().has(p.id)">
-          <strong>{{ p.nombre }}</strong>
-          @for (q of p.puestos; track $index; let primero = $first) {
-            <p class="cargo" [class.cargo-2]="!primero">{{ q.cargo }}</p>
-            @if (primero) { <p class="area">{{ p.area }}</p> }
-            <dl>
-              @if (q.telefono) { <dt>Teléfono</dt><dd>{{ q.telefono }}</dd> }
-              @if (q.correo) { <dt>Correo</dt><dd><a [href]="'mailto:' + q.correo">{{ q.correo }}</a></dd> }
-            </dl>
+    <!-- Cada titular (ver CARGOS_TITULARES) es un bloque que contiene a su equipo -->
+    <ul class="dir-grupos">
+      @for (g of grupos; track g.titular.id) {
+        <li class="dir-grupo" [hidden]="!grupoVisible(g)">
+          <div class="persona dir-titular" [id]="g.titular.id" [hidden]="!visibles().has(g.titular.id)">
+            <ng-container *ngTemplateOutlet="tarjeta; context: { $implicit: g.titular }" />
+          </div>
+          @if (g.equipo.length) {
+            <ul class="personas dir-equipo">
+              @for (p of g.equipo; track p.id) {
+                <li class="persona" [id]="p.id" [hidden]="!visibles().has(p.id)">
+                  <ng-container *ngTemplateOutlet="tarjeta; context: { $implicit: p }" />
+                </li>
+              }
+            </ul>
           }
         </li>
       }
@@ -28,3 +32,15 @@
     <p class="vacio-lista" [hidden]="visibles().size > 0">No hay personas con ese término.</p>
   </div>
 </app-pagina-interior>
+
+<ng-template #tarjeta let-p>
+  <strong>{{ p.nombre }}</strong>
+  @for (q of p.puestos; track $index; let primero = $first) {
+    <p class="cargo" [class.cargo-2]="!primero">{{ q.cargo }}</p>
+    @if (primero) { <p class="area">{{ p.area }}</p> }
+    <dl>
+      @if (q.telefono) { <dt>Teléfono</dt><dd>{{ q.telefono }}</dd> }
+      @if (q.correo) { <dt>Correo</dt><dd><a [href]="'mailto:' + q.correo">{{ q.correo }}</a></dd> }
+    </dl>
+  }
+</ng-template>

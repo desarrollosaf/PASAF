@@ -21,6 +21,13 @@ import { PaginaInterior } from '../../../shared/pagina-interior/pagina-interior'
       </ol>
     </app-pagina-interior>
   `,
+   styles: `
+    .entrada,
+    .cronologia p {
+      text-align: justify;
+      hyphens: auto;
+    }
+  `,
 })
 export class Antecedentes {
   protected readonly acercaDe = ACERCA_DE;
