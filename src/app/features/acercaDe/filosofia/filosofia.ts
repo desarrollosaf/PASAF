@@ -18,6 +18,14 @@ import { PaginaInterior } from '../../../shared/pagina-interior/pagina-interior'
       </div>
     </app-pagina-interior>
   `,
+  // Texto justificado; hyphens evita huecos grandes entre palabras (el sitio tiene lang="es")
+  styles: `
+    .entrada,
+    .filo p {
+      text-align: justify;
+      hyphens: auto;
+    }
+  `,
 })
 export class Filosofia {
   protected readonly acercaDe = ACERCA_DE;
