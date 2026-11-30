@@ -1,0 +1,91 @@
+<section class="cab">
+  <div class="max">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a routerLink="/">Inicio</a></li>
+        @if (seccion()) { <li>{{ seccion() }}</li> }
+        <li aria-current="page">{{ titulo() }}</li>
+      </ol>
+    </nav>
+    <h1>{{ titulo() }}</h1>
+    @if (bajada()) { <p>{{ bajada() }}</p> }
+  </div>
+</section>
+
+<div class="interior" [class.interior--sola]="!hermanas().length">
+  @if (hermanas().length) {
+    <details class="lateral" [open]="lateralAbierta">
+      <summary>{{ seccion() }}</summary>
+      <div class="lateral-cont">
+        <h2>{{ seccion() }}</h2>
+        <nav class="hermanas" [attr.aria-label]="seccion()">
+          @for (e of hermanas(); track e.url) {
+            @if (e.ruta) {
+              <a [routerLink]="e.ruta" routerLinkActive ariaCurrentWhenActive="page">{{ e.texto }}</a>
+            } @else {
+              <a [href]="e.url">{{ e.texto }}</a>
+            }
+          }
+        </nav>
+      </div>
+    </details>
+  }
+
+  <div class="cuerpo">
+    @for (b of bloques(); track $index) {
+      @switch (b.tipo) {
+        @case ('parrafo') { <p>{{ b.texto }}</p> }
+        @case ('titulo') { <h2>{{ b.texto }}</h2> }
+        @case ('vinetas') {
+          <ul class="vinetas">
+            @for (e of b.elementos; track $index) {
+              <li>@if (b.negritas) {<strong>{{ e }}</strong>} @else {{{ e }}}</li>
+            }
+          </ul>
+        }
+        @case ('tabla') {
+          <div class="tabla-envoltura" tabindex="0" role="group" aria-label="Tabla desplazable">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  @for (h of b.encabezados; track $index; let c = $index) {
+                    <th scope="col">
+                      @if (b.columnasNegritas?.includes(c)) {
+                        <strong>{{ h }}</strong>
+                      } @else {
+                        @for (renglon of h.split('\n'); track $index; let ultimo = $last) {{{ renglon }}@if (!ultimo) {<br>}}
+                      }
+                    </th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (fila of b.filas; track $index) {
+                  <tr>
+                    @for (celda of fila; track $index; let c = $index) {
+                      <td>
+                        @if (b.columnasNegritas?.includes(c)) {
+                          <strong>{{ celda }}</strong>
+                        } @else {
+                          @for (renglon of celda.split('\n'); track $index; let ultimo = $last) {{{ renglon }}@if (!ultimo) {<br>}}
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+        @case ('documentos') {
+          <ul class="docs">
+            @for (d of b.documentos; track $index) {
+              <li class="doc" [appDocumento]="d"></li>
+            }
+          </ul>
+        }
+      }
+    }
+    <ng-content />
+  </div>
+</div>

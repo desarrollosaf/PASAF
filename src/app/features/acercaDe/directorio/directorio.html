@@ -1,0 +1,30 @@
+<app-pagina-interior titulo="Directorio" seccion="Acerca de la Secretaría" [hermanas]="acercaDe">
+  <div>
+    <div class="filtros">
+      <div>
+        <label for="filtro-dir">Buscar en el directorio</label>
+        <input id="filtro-dir" type="search" placeholder="Nombre, cargo o extensión" autocomplete="off"
+          [value]="filtro()" (input)="filtro.set($any($event.target).value)">
+      </div>
+    </div>
+    <p class="conteo" aria-live="polite">{{ conteo() }}</p>
+
+    <ul class="personas">
+      @for (p of personas; track p.id) {
+        <li class="persona" [id]="p.id" [hidden]="!visibles().has(p.id)">
+          <strong>{{ p.nombre }}</strong>
+          @for (q of p.puestos; track $index; let primero = $first) {
+            <p class="cargo" [class.cargo-2]="!primero">{{ q.cargo }}</p>
+            @if (primero) { <p class="area">{{ p.area }}</p> }
+            <dl>
+              @if (q.telefono) { <dt>Teléfono</dt><dd>{{ q.telefono }}</dd> }
+              @if (q.correo) { <dt>Correo</dt><dd><a [href]="'mailto:' + q.correo">{{ q.correo }}</a></dd> }
+            </dl>
+          }
+        </li>
+      }
+    </ul>
+
+    <p class="vacio-lista" [hidden]="visibles().size > 0">No hay personas con ese término.</p>
+  </div>
+</app-pagina-interior>

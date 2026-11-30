@@ -1,0 +1,46 @@
+<div class="fichas listo">
+  <div class="pestanas" role="tablist" [attr.aria-label]="etiqueta()">
+    @for (p of pestanas(); track p.titulo; let i = $index) {
+      <button #pestana type="button" role="tab" [id]="prefijo() + '-tab-' + i" [attr.aria-controls]="prefijo() + '-panel-' + i"
+        [attr.aria-selected]="i === seleccionada()" [tabIndex]="i === seleccionada() ? 0 : -1"
+        (click)="elegir(i)" (keydown)="teclaEnPestana($event, i)">
+        {{ p.titulo }} <span>{{ cuentas()[i] }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="filtros">
+    <div>
+      <label [for]="idDelFiltro()">Buscar en la {{ ambito() }}</label>
+      <input [id]="idDelFiltro()" type="search" placeholder="Título del documento" autocomplete="off"
+        [value]="filtro()" (input)="filtro.set($any($event.target).value)">
+    </div>
+  </div>
+  <p class="conteo" aria-live="polite">{{ conteo() }}</p>
+
+  @for (p of pestanas(); track p.titulo; let i = $index) {
+    <div role="tabpanel" [id]="prefijo() + '-panel-' + i" [attr.aria-labelledby]="prefijo() + '-tab-' + i" [hidden]="i !== seleccionada()">
+      <h2 class="ficha-t">{{ p.titulo }}</h2>
+      @for (g of p.grupos; track $index; let gi = $index) {
+        @if (subgrupos()) {
+          <div data-grupo [hidden]="!grupoVisible(i, gi)">
+            @if (g.titulo) { <h3>{{ g.titulo }}</h3> }
+            <ng-container *ngTemplateOutlet="lista; context: { $implicit: g, i, gi }" />
+          </div>
+        } @else {
+          <ng-container *ngTemplateOutlet="lista; context: { $implicit: g, i, gi }" />
+        }
+      }
+    </div>
+  }
+
+  <p class="vacio-lista" [hidden]="total() > 0">No hay {{ plural() }} con ese término en esta {{ ambito() }}.</p>
+</div>
+
+<ng-template #lista let-g let-i="i" let-gi="gi">
+  <ul class="docs">
+    @for (d of g.documentos; track $index; let di = $index) {
+      <li class="doc" [appDocumento]="d" [hidden]="!esVisible(i, gi, di)"></li>
+    }
+  </ul>
+</ng-template>

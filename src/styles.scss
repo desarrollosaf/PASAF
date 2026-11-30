@@ -4,3 +4,8 @@
 
 /* El componente raíz no debe agregar una caja extra alrededor del encabezado y el pie */
 app-root { display: block; }
+
+/* portal.css da estilo a los títulos con `.cuerpo > h2`; los de <app-plegables> quedan un nivel
+   más adentro, así que reciben aquí el mismo estilo (Artículo 92 fracción XXVII B). */
+.cuerpo > app-plegables > h2 { font-size: var(--t-h2); line-height: 1.2; margin: 0 0 16px; }
+.cuerpo > app-plegables > h2:not(:first-child) { margin-top: 40px; }
