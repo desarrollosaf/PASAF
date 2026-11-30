@@ -9,3 +9,8 @@ app-root { display: block; }
    más adentro, así que reciben aquí el mismo estilo (Artículo 92 fracción XXVII B). */
 .cuerpo > app-plegables > h2 { font-size: var(--t-h2); line-height: 1.2; margin: 0 0 16px; }
 .cuerpo > app-plegables > h2:not(:first-child) { margin-top: 40px; }
+
+/* Buscador de Inicio: portal.css pone `overflow:hidden` en .hero y la lista de resultados
+   (posición absoluta) se cortaba en el borde de la portada. Se deja visible y la portada
+   queda por encima de las secciones siguientes (debajo del encabezado fijo, z-index 60). */
+.hero { overflow: visible; z-index: 10; }

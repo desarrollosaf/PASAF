@@ -10,7 +10,7 @@ export const ACCESOS_FRECUENTES: Enlace[] = [
 
 /** Servicios y sistemas (antes: primer bloque de iconos). */
 export const SERVICIOS: Acceso[] = [
-  { icono: 'ticket', titulo: 'eService-Ticket', url: 'https://siasaf.gob.mx/sitickets/entrar', externo: true },
+  { icono: 'ticket', titulo: 'Mesa de ayuda', url: 'https://siasaf.gob.mx/sitickets/entrar', externo: true },
   { icono: 'balanza', titulo: 'Unidad de Igualdad de Género y Erradicación de la Violencia', url: 'https://administracionyfinanzasplem.gob.mx/genero' },
   { icono: 'archivo', titulo: 'Archivo General', url: 'archivo_g.html', ruta: '/archivo-general' },
   { icono: 'personas', titulo: 'Gestión RR.HH', url: 'SIPDP.html', ruta: '/gestion-rrhh' },
