@@ -122,6 +122,40 @@ export const routes: Routes = [
     title: 'Transparencia · Secretaría de Administración y Finanzas',
     loadComponent: () => import('./features/inicio/transparencia/detalle/detalle').then((m) => m.TransparenciaDetalle),
   },
+  {
+    path: 'transparencia-financiera',
+    title: 'Transparencia Financiera · Secretaría de Administración y Finanzas',
+    data: { sinMenu: true },
+    loadComponent: () =>
+      import('./features/transparenciaFinanciera/transparencia-financiera').then((m) => m.TransparenciaFinanciera),
+  },
+  {
+    path: 'transparencia-financiera/titulo-cuarto',
+    title: 'Cumplimiento al Título Cuarto · Secretaría de Administración y Finanzas',
+    data: { sinMenu: true },
+    loadComponent: () =>
+      import('./features/transparenciaFinanciera/cumplimientoCuarto/cumplimiento-cuarto').then((m) => m.CumplimientoCuarto),
+  },
+  {
+    path: 'transparencia-financiera/titulo-quinto',
+    title: 'Cumplimiento al Título Quinto · Secretaría de Administración y Finanzas',
+    data: { sinMenu: true },
+    loadComponent: () =>
+      import('./features/transparenciaFinanciera/cumplimientoQuinto/cumplimiento-quinto').then((m) => m.CumplimientoQuinto),
+  },
+  {
+    path: 'transparencia-financiera/ley-de-disciplina-financiera',
+    title: 'Ley de Disciplina Financiera · Transparencia Financiera · Secretaría de Administración y Finanzas',
+    data: { sinMenu: true },
+    loadComponent: () => import('./features/transparenciaFinanciera/ley/ley').then((m) => m.TransparenciaLey),
+  },
+  {
+    path: 'transparencia-financiera/otras-obligaciones',
+    title: 'Otras obligaciones · Secretaría de Administración y Finanzas',
+    data: { sinMenu: true },
+    loadComponent: () =>
+      import('./features/transparenciaFinanciera/otrasObligaciones/otras-obligaciones').then((m) => m.OtrasObligaciones),
+  },
   // Direcciones del portal anterior que ya tienen versión en Angular
   { path: 'antecedentes.html', redirectTo: 'antecedentes' },
   { path: 'filosofia.html', redirectTo: 'filosofia' },
@@ -146,6 +180,7 @@ export const routes: Routes = [
   { path: 'a_priv.html', redirectTo: 'avisos-de-privacidad' },
   { path: 'trans.html', redirectTo: 'transparencia' },
   { path: 'trans_rev.html', redirectTo: 'transparencia/verificacion-infoem' },
+  { path: 'transparenciafinanciera', redirectTo: 'transparencia-financiera' },
   // Páginas del portal que aún no se migran a Angular
   {
     path: '**',

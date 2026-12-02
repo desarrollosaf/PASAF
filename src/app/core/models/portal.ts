@@ -51,6 +51,12 @@ export interface PestanaDocumentos {
   grupos: GrupoDocumentos[];
 }
 
+/** Pestaña con un segundo nivel de pestañas (p. ej. año → trimestres). */
+export interface PestanaAnidada {
+  titulo: string;
+  subpestanas: PestanaDocumentos[];
+}
+
 /**
  * Bloque de contenido de una página de texto (párrafos, títulos, viñetas, tablas y listas de documentos),
  * en el orden en que se muestran. Lo dibuja <app-pagina-interior [bloques]="…">.
