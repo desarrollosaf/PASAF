@@ -32,6 +32,15 @@
   }
 
   <div class="cuerpo">
+    @if (regreso(); as r) {
+      <p class="regreso">
+        @if (r.ruta) {
+          <a class="btn" [routerLink]="r.ruta"><app-icono nombre="anterior" />{{ r.texto }}</a>
+        } @else {
+          <a class="btn" [href]="r.url"><app-icono nombre="anterior" />{{ r.texto }}</a>
+        }
+      </p>
+    }
     @for (b of bloques(); track $index) {
       @switch (b.tipo) {
         @case ('parrafo') { <p>{{ b.texto }}</p> }

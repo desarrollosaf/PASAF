@@ -26,13 +26,25 @@ export class Encabezado {
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd), map(() => this.router.url)),
     { initialValue: this.router.url },
   );
+  /** La ruta actual (o una de sus hijas) pide ocultar el menú con `data: { sinMenu: true }` */
+  protected readonly sinMenu = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => {
+        let r = this.router.routerState.snapshot.root;
+        while (r.firstChild) r = r.firstChild;
+        return !!r.data['sinMenu'];
+      }),
+    ),
+    { initialValue: false },
+  );
   /** «Acerca de la Secretaría» se marca cuando la página actual es una de sus subpáginas */
   protected readonly enAcercaDe = computed(() => this.acercaDe.some((e) => e.ruta && this.url().startsWith(e.ruta)));
   /** En el cajón, «Acerca de la Secretaría» aparece desplegado en la portada y en sus propias páginas (como en el portal anterior) */
   protected readonly acercaDeDesplegado = computed(() => this.enAcercaDe() || this.url().split(/[?#]/)[0] === '/');
 
-  private readonly botonSubmenu = viewChild.required<ElementRef<HTMLButtonElement>>('botonSubmenu');
-  private readonly itemSubmenu = viewChild.required<ElementRef<HTMLLIElement>>('itemSubmenu');
+  private readonly botonSubmenu = viewChild<ElementRef<HTMLButtonElement>>('botonSubmenu');
+  private readonly itemSubmenu = viewChild<ElementRef<HTMLLIElement>>('itemSubmenu');
   private readonly cajon = viewChild.required<ElementRef<HTMLDialogElement>>('cajon');
 
   /* Separador del encabezado al desplazarse */
@@ -53,7 +65,7 @@ export class Encabezado {
   protected escapeEnSubmenu(): void {
     if (this.submenuAbierto()) {
       this.submenuAbierto.set(false);
-      this.botonSubmenu().nativeElement.focus();
+      this.botonSubmenu()?.nativeElement.focus();
     }
   }
 
@@ -61,7 +73,8 @@ export class Encabezado {
   @HostListener('document:click', ['$event.target'])
   @HostListener('document:focusin', ['$event.target'])
   protected fueraDelSubmenu(destino: EventTarget | null): void {
-    if (!this.itemSubmenu().nativeElement.contains(destino as Node)) this.submenuAbierto.set(false);
+    const item = this.itemSubmenu();
+    if (item && !item.nativeElement.contains(destino as Node)) this.submenuAbierto.set(false);
   }
 
   /* ----- Cajón de menú para pantallas angostas ----- */

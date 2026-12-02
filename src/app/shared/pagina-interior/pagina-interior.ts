@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, afterNextRender, input } from '@ang
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Bloque, Enlace } from '../../core/models/portal';
 import { DocumentoRenglon } from '../documento/documento';
+import { Icono } from '../icono/icono';
 
 /**
  * Esqueleto de las páginas interiores del portal:
@@ -14,8 +15,10 @@ import { DocumentoRenglon } from '../documento/documento';
  */
 @Component({
   selector: 'app-pagina-interior',
-  imports: [RouterLink, RouterLinkActive, DocumentoRenglon],
+  imports: [RouterLink, RouterLinkActive, DocumentoRenglon, Icono],
   templateUrl: './pagina-interior.html',
+  // Botón «Regresar a …» alineado arriba a la derecha del cuerpo
+  styles: `.regreso { display: flex; justify-content: flex-end; }`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display: contents' },
 })
@@ -29,6 +32,8 @@ export class PaginaInterior {
   readonly bajada = input<string>();
   /** Contenido de la página como bloques (se dibujan antes del contenido proyectado) */
   readonly bloques = input<Bloque[]>([]);
+  /** Botón «Regresar a …» al inicio del cuerpo (p. ej. de una subpágina a su página principal); usa `ruta` si la hay */
+  readonly regreso = input<Enlace>();
 
   /** En pantallas angostas la barra lateral empieza plegada */
   protected readonly lateralAbierta = !(typeof matchMedia === 'function' && matchMedia('(max-width: 940px)').matches);
