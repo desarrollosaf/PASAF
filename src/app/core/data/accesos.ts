@@ -3,7 +3,7 @@ import { Acceso, Enlace } from '../models/portal';
 /** Accesos frecuentes debajo del buscador. */
 export const ACCESOS_FRECUENTES: Enlace[] = [
   { texto: 'Mesa de Ayuda', url: 'https://siasaf.gob.mx/sitickets/entrar', externo: true },
-  { texto: 'Gestión RR.HH.', url: 'SIPDP.html', ruta: '/gestion-rrhh' },
+  { texto: 'Dirección de Administración y Desarrollo de Personal', url: 'SIPDP.html', ruta: '/gestion-rrhh' },
   { texto: 'Sistema de Compras', url: 'https://documentacionsaf.gob.mx/sicoplem/licitaciones', externo: true },
   { texto: 'Directorio', url: 'directorio.html', ruta: '/directorio' },
 ];
@@ -13,7 +13,7 @@ export const SERVICIOS: Acceso[] = [
   { icono: 'ticket', titulo: 'Mesa de ayuda', url: 'https://siasaf.gob.mx/sitickets/entrar', externo: true },
   { icono: 'balanza', titulo: 'Unidad de Igualdad de Género y Erradicación de la Violencia', url: 'https://administracionyfinanzasplem.gob.mx/genero' },
   { icono: 'archivo', titulo: 'Archivo General', url: 'archivo_g.html', ruta: '/archivo-general' },
-  { icono: 'personas', titulo: 'Gestión RR.HH', url: 'SIPDP.html', ruta: '/gestion-rrhh' },
+  { icono: 'personas', titulo: 'Dirección de Administración y Desarrollo de Personal', url: 'SIPDP.html', ruta: '/gestion-rrhh' },
   { icono: 'portapapeles', titulo: 'Programas', url: 'programas.html', ruta: '/programas' },
   { icono: 'carrito', titulo: 'Sistema de Compras del Poder Legislativo del Estado de México', url: 'https://documentacionsaf.gob.mx/sicoplem/licitaciones', externo: true },
   { icono: 'ojo-palomita', titulo: 'Testigo Social', url: 'testigos.html', ruta: '/testigo-social' },
