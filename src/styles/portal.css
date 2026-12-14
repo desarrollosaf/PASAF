@@ -498,3 +498,6 @@ dialog::backdrop{background:rgba(69,69,69,.45);backdrop-filter:blur(2px)}
   .interior{padding:20px 12px 32px}
   .persona,.unidad,.filo article{padding:20px 16px}
 }
+
+/* Gestión RR.HH.: botones de áreas y sistemas (misma rejilla de 5 que «Servicios y sistemas») */
+.sv-sistemas.sv-areas{margin-top:24px}

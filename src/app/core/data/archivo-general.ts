@@ -23,8 +23,8 @@ export const ARCHIVO_DOCUMENTOS: GrupoDocumentos[] = [
     documentos: [
       { titulo: 'Fe de erratas a los Criterios para la Integración, Organización, Identificación, Desincorporación Y Transferencia de Expedientes de Trámite Concluido al Archivo de Concentración del Poder Legislativo del Estado de México', url: 'SERVICIOS/2026/archivo/Fe_de_erratas_criterios.pdf' },
       { titulo: 'Criterios para la Integración, Organización, Identificación, Desincorporación Y Transferencia de Expedientes de Trámite Concluido al Archivo de Concentración del Poder Legislativo del Estado de México', url: 'SERVICIOS/2026/archivo/CRITERIOS_AT_2026.pdf' },
-      { titulo: 'Programa Anual de Desarrollo Archivístico 2026', url: 'SERVICIOS/2026/archivo/PADA2026_PLEM.pdf' },
-      { titulo: 'Informe de Cumplimiento del Programa Anual de Desarrollo Archivístico 2025', url: 'SERVICIOS/2025/archivo/Informe%20de%20Cumplimiento%20PADA%202025.pdf' },
+      { titulo: 'Programa Anual de Desarrollo Archivístico 2026 Poder Legislativo del Estado de México', url: 'SERVICIOS/2026/archivo/PADA2026_PLEM.pdf' },
+      { titulo: 'Informe de Cumplimiento del Programa Anual de Desarrollo Archivístico 2025 del Poder Legislativo del Estado de México', url: 'SERVICIOS/2025/archivo/Informe%20de%20Cumplimiento%20PADA%202025.pdf' },
       { titulo: 'Cuadro General de Clasificación Archivística del Poder Legislativo del Estado de México', url: 'SERVICIOS/2026/archivo/CUADRO%20CLASIFICACIÓN%202026.pdf' },
       { titulo: 'Catálogo de Disposición Documental del Poder Legislativo del Estado de México', url: 'SERVICIOS/2026/archivo/CADIDO%202026.pdf' },
       { titulo: 'Criterios para la Baja Documental y Transferencia Secundaria de Expedientes en el Poder Legislativo del Estado de México', url: 'SERVICIOS/2026/archivo/CRITERIOS%20DE%20BAJA.pdf' },
