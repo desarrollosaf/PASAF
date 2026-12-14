@@ -32,7 +32,7 @@ export const UNIDADES: Unidad[] = [
   {
     id: 'coordinacion-de-normatividad-y-desarrollo-administ',
     nombre: 'Coordinación de Normatividad, Desarrollo Administrativo y de Archivos',
-    parrafos: ['Elaborar, integrar y actualizar documentos e instrumentos jurídicos y normativos que regulan los trámites y servicios de las unidades administrativas del Poder Legislativo, así como administrar y conservar el patrimonio documental..'],
+    parrafos: ['Elaborar, integrar y actualizar documentos e instrumentos jurídicos y normativos que regulan los trámites y servicios de las unidades administrativas del Poder Legislativo, así como administrar y conservar el patrimonio documental.'],
   },
   {
     id: 'unidad-de-igualdad-de-genero-y-erradicacion-de-la-',
