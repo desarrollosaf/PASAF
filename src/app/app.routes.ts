@@ -94,6 +94,12 @@ export const routes: Routes = [
       import('./features/inicio/rrhh/departamentoPersonal/departamento-personal').then((m) => m.DepartamentoPersonal),
   },
   {
+    path: 'gestion-rrhh/simulador-de-pension',
+    title: 'Simulador de Pensión · Secretaría de Administración y Finanzas',
+    loadComponent: () =>
+      import('./features/inicio/rrhh/simuladorPension/simulador-pension').then((m) => m.SimuladorPension),
+  },
+  {
     path: 'gestion-rrhh/servicio-social',
     title: 'Servicio Social · Secretaría de Administración y Finanzas',
     loadComponent: () => import('./features/inicio/rrhh/servicioSocial/servicio-social').then((m) => m.ServicioSocial),

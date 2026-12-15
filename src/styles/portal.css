@@ -499,5 +499,7 @@ dialog::backdrop{background:rgba(69,69,69,.45);backdrop-filter:blur(2px)}
   .persona,.unidad,.filo article{padding:20px 16px}
 }
 
-/* Dirección de Administración y Desarrollo de Personal: botones de áreas y sistemas (misma rejilla de 5 que «Servicios y sistemas») */
-.sv-sistemas.sv-areas{margin-top:24px}
+/* Dirección de Administración y Desarrollo de Personal: botones de áreas y sistemas (6 botones: 3 columnas) */
+.sv-sistemas.sv-areas{margin-top:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:720px){ .sv-sistemas.sv-areas{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:359px){ .sv-sistemas.sv-areas{grid-template-columns:minmax(0,1fr)} }
