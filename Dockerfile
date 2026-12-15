@@ -8,7 +8,7 @@ RUN npm ci
 
 COPY . .
 
-BASE_HREF: /
+ARG BASE_HREF=/
 
 RUN npx ng build \
     --configuration production \

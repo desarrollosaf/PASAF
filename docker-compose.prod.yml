@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        BASE_HREF: /saf26/
+        BASE_HREF: /
     container_name: pasaf-frontend-prod
     ports:
       - "8077:80"
