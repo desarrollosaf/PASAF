@@ -228,6 +228,9 @@ export const TESTIGO_SOCIAL: PestanaDocumentos[] = [
           { titulo: 'Licitación Pública Nacional Presencial CAS-LPNP05/2026/LXII-LEM', url: 'testimoniopdf/2026/TESTIMONIO%20LPNP05.PDF' },
           { titulo: 'Licitación Pública Nacional Presencial CAS-LPNP06/2026/LXII-LEM', url: 'testimoniopdf/2026/TESTIMONIO%20LPNP06_1.PDF' },
           { titulo: 'Licitación Pública Nacional Presencial CAS-LPNP07/2026/LXII-LEM', url: 'testimoniopdf/2026/TESTIMONIO%20LPNP07_1.PDF' },
+          { titulo: 'Licitación Pública Nacional Presencial CAS-LPNP11/2026/LXII-LEM', url: 'testimoniopdf/2026/TESTIMONIO%20LPNP11%20PAPELERIA_1.PDF' },
+          { titulo: 'Licitación Pública Nacional Presencial CAS-LPNP12/2026/LXII-LEM', url: 'testimoniopdf/2026/TESTIMONIO%20LPNP12%20VIDA_1.PDF' },
+
         ],
       },
     ],
