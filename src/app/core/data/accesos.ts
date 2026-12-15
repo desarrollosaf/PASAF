@@ -12,7 +12,7 @@ export const ACCESOS_FRECUENTES: Enlace[] = [
 export const SERVICIOS: Acceso[] = [
   { icono: 'ticket', titulo: 'Mesa de ayuda', url: 'https://siasaf.gob.mx/sitickets/entrar', externo: true },
   { icono: 'balanza', titulo: 'Unidad de Igualdad de Género y Erradicación de la Violencia', url: 'https://administracionyfinanzasplem.gob.mx/genero' },
-  { icono: 'archivo', titulo: 'Archivo General', url: 'archivo_g.html', ruta: '/archivo-general' },
+  { icono: 'archivo', titulo: 'Acervo documental', url: 'archivo_g.html', ruta: '/archivo-general' },
   { icono: 'personas', titulo: 'Dirección de Administración y Desarrollo de Personal', url: 'SIPDP.html', ruta: '/gestion-rrhh' },
   { icono: 'portapapeles', titulo: 'Programas', url: 'programas.html', ruta: '/programas' },
   { icono: 'carrito', titulo: 'Sistema de Compras del Poder Legislativo del Estado de México', url: 'https://documentacionsaf.gob.mx/sicoplem/licitaciones', externo: true },
