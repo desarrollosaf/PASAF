@@ -5,7 +5,7 @@ import { GESTION_RRHH_AREAS, GESTION_RRHH_ENTRADA, GESTION_RRHH_TITULO } from '.
 import { Icono } from '../../../shared/icono/icono';
 import { PaginaInterior } from '../../../shared/pagina-interior/pagina-interior';
 
-/** Gestión RR.HH.: Dirección de Administración y Desarrollo de Personal (antes: SIPDP.html). */
+/** Dirección de Administración y Desarrollo de Personal (antes: SIPDP.html). */
 @Component({
   selector: 'app-rrhh',
   imports: [PaginaInterior, RouterLink, NgTemplateOutlet, Icono],
