@@ -37,6 +37,7 @@ const ICONOS: Record<string, string> = {
   'manos': '<path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.7 12 20 12 20z"/><path d="M9 12.5h2l1.5-2 1.5 3.5 1-1.5h1"/>',
   'birrete': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
   'estudiante': '<path d="M5 6l7-3 7 3-7 3z"/><path d="M8 7.3V10a4 4 0 0 0 8 0V7.3M19 6v4"/><path d="M4 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/><path d="M12 15v3"/>',
+  'calculadora': '<rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3" rx=".5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke-width="2.2" stroke-linecap="round"/>',
 
   // Accesos institucionales
   'edificio': '<path d="M12 3 4 7v2h16V7z"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18"/>',
