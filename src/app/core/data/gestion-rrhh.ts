@@ -14,6 +14,7 @@ export const GESTION_RRHH_AREAS: Acceso[] = [
   { icono: 'nomina', titulo: 'Departamento de Nóminas', url: 'https://polemex.gob.mx/solicitud' },
   { icono: 'alcancia', titulo: 'Unidad de Caja de Ahorro', url: 'https://polemex.gob.mx/solicitud' },
   { icono: 'estudiante', titulo: 'Servicio Social', url: '#', ruta: '/gestion-rrhh/servicio-social' },
+  { icono: 'calculadora', titulo: 'Simulador de Pensión', url: '#', ruta: '/gestion-rrhh/simulador-de-pension' },
   { icono: 'birrete', titulo: 'Sistema Integral de Profesionalización y Desarrollo de Personal', url: 'https://siasaf.gob.mx/sicursos/login' },
 ];
 
