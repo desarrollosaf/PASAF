@@ -14,7 +14,7 @@ export const BUSQUEDA_SECCIONES: EntradaBusqueda[] = [
  { "t": "Unidad de Igualdad de Género y Erradicación de la Violencia", "u": "https://administracionyfinanzasplem.gob.mx/genero", "g": "Servicios y sistemas", "k": "uigev genero violencia denuncia lineamientos protocolo violentometro" },
  { "t": "Jardín de Niños", "u": "j_n.html", "g": "Servicios y sistemas", "k": "guarderia estancia infantil kinder" },
  { "t": "Archivo General", "u": "/archivo-general", "g": "Servicios y sistemas", "k": "gestion documental archivos archivistico" },
- { "t": "Gestión RR.HH", "u": "/gestion-rrhh", "g": "Servicios y sistemas", "k": "recursos humanos personal profesionalizacion desarrollo" },
+ { "t": "Dirección de Administración y Desarrollo de Personal", "u": "/gestion-rrhh", "g": "Servicios y sistemas", "k": "recursos humanos personal profesionalizacion desarrollo" },
  { "t": "Programas", "u": "/programas", "g": "Servicios y sistemas", "k": "programas institucionales" },
  { "t": "Sistema de Compras del Poder Legislativo del Estado de México", "u": "https://documentacionsaf.gob.mx/sicoplem/licitaciones", "g": "Servicios y sistemas", "k": "licitaciones adquisiciones convocatorias procedimientos", "n": 1, "e": "Sistema" },
  { "t": "Testigo Social", "u": "/testigo-social", "g": "Servicios y sistemas", "k": "testimonios contratacion" },

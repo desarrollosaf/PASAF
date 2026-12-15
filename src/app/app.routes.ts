@@ -84,8 +84,19 @@ export const routes: Routes = [
   },
   {
     path: 'gestion-rrhh',
-    title: 'Gestión RR.HH. · Secretaría de Administración y Finanzas',
+    title: 'Dirección de Administración y Desarrollo de Personal · Secretaría de Administración y Finanzas',
     loadComponent: () => import('./features/inicio/rrhh/rrhh').then((m) => m.Rrhh),
+  },
+  {
+    path: 'gestion-rrhh/departamento-de-personal',
+    title: 'Departamento de Personal · Secretaría de Administración y Finanzas',
+    loadComponent: () =>
+      import('./features/inicio/rrhh/departamentoPersonal/departamento-personal').then((m) => m.DepartamentoPersonal),
+  },
+  {
+    path: 'gestion-rrhh/servicio-social',
+    title: 'Servicio Social · Secretaría de Administración y Finanzas',
+    loadComponent: () => import('./features/inicio/rrhh/servicioSocial/servicio-social').then((m) => m.ServicioSocial),
   },
   {
     path: 'archivo-general',

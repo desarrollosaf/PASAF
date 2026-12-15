@@ -31,11 +31,12 @@ const ICONOS: Record<string, string> = {
   'maletin': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/>',
   'lupa-palomita': '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11l2 2 3-3.5"/>',
 
-  // Gestión RR.HH. (áreas)
+  // Dirección de Administración y Desarrollo de Personal (áreas)
   'nomina': '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/>',
   'alcancia': '<path d="M5 11a7 6 0 0 1 12.5-3.5H20v4l-1.5 1A7 6 0 0 1 16 16v3h-3v-2h-3v2H7v-3.5A6 6 0 0 1 5 11z"/><path d="M10 5h3"/><circle cx="16" cy="10" r=".6" fill="currentColor"/><path d="M5 11H3"/>',
   'manos': '<path d="M12 20s-7-4.3-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.7 12 20 12 20z"/><path d="M9 12.5h2l1.5-2 1.5 3.5 1-1.5h1"/>',
   'birrete': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+  'estudiante': '<path d="M5 6l7-3 7 3-7 3z"/><path d="M8 7.3V10a4 4 0 0 0 8 0V7.3M19 6v4"/><path d="M4 21v-1a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1"/><path d="M12 15v3"/>',
 
   // Accesos institucionales
   'edificio': '<path d="M12 3 4 7v2h16V7z"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18"/>',
