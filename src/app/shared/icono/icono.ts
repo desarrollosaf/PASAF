@@ -51,6 +51,8 @@ const ICONOS: Record<string, string> = {
   // Interfaz
   'externo': '<path d="M14 5h5v5M19 5l-8 8M11 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5"/>',
   'flecha-derecha': '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01" stroke-width="2.4" stroke-linecap="round"/>',
+  'abajo': '<path d="M6 9l6 6 6-6"/>',
   'anterior': '<path d="M15 6l-6 6 6 6"/>',
   'siguiente': '<path d="M9 6l6 6-6 6"/>',
   'pausar': '<path d="M9 6v12M15 6v12"/>',
