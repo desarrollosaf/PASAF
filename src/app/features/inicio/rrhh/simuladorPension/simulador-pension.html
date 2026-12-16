@@ -1,0 +1,141 @@
+<app-pagina-interior [titulo]="titulo" [bajada]="bajada" seccion="Dirección de Administración y Desarrollo de Personal" [regreso]="regreso">
+  <div class="sp-grid">
+    <!-- Formulario -->
+    <form class="sp-form" (submit)="$event.preventDefault(); calcular()" novalidate>
+      <h2>Datos para la simulación</h2>
+      <p class="sp-ayuda">Ingresa los datos de tu historial de cotización.</p>
+
+      <label for="sp-nac">Fecha de nacimiento</label>
+      <input id="sp-nac" type="date" min="1900-01-01" [max]="hoy" [value]="nacimiento()" (input)="nacimiento.set($any($event.target).value)" />
+
+      <label for="sp-ing">Fecha de ingreso al ISSEMyM</label>
+      <input id="sp-ing" type="date" min="1960-01-01" [max]="hoy" aria-describedby="sp-ing-ayuda"
+        [value]="ingreso()" (input)="ingreso.set($any($event.target).value)" />
+      <p class="sp-nota" id="sp-ing-ayuda">La de tu primer ingreso al servicio público.</p>
+
+      <label for="sp-sueldo">Sueldo quincenal sujeto a cotización</label>
+      <input id="sp-sueldo" type="text" inputmode="decimal" placeholder="$ 0.00 MXN" autocomplete="off"
+        aria-describedby="sp-sueldo-ayuda" [value]="sueldo()" (input)="sueldo.set($any($event.target).value)" />
+      <p class="sp-nota" id="sp-sueldo-ayuda">Identifica el importe sujeto a cotización en tu recibo de nómina.</p>
+
+      @if (error()) {
+        <p class="sp-error" role="alert">{{ error() }}</p>
+      }
+
+      <div class="sp-botones">
+        <button type="submit" class="btn lleno sp-calcular">Calcular pensión estimada <app-icono nombre="flecha-derecha" /></button>
+        <button type="button" class="btn" (click)="limpiar()">Limpiar</button>
+      </div>
+    </form>
+
+    <!-- Resultado -->
+    <section class="sp-panel" aria-labelledby="sp-res-titulo" aria-live="polite">
+      <div class="sp-panel-titulo">
+        <app-icono nombre="calculadora" />
+        <h2 id="sp-res-titulo">Tu pensión estimada</h2>
+      </div>
+
+      @let r = resultado();
+      <p class="sp-etiqueta">Pensión quincenal estimada</p>
+      <p class="sp-monto">
+        <span class="sp-signo">$</span>
+        @if (r?.tiene_derecho) {
+          <span class="sp-cifra">{{ r!.monto_pension | number: '1.2-2' }}</span>
+        } @else {
+          <span class="sp-guion" aria-label="sin monto">—</span>
+        }
+        <span class="sp-unidad">MXN / quincena</span>
+      </p>
+      @if (r?.tiene_derecho) {
+        <p class="sp-tasa">{{ r!.porcentaje | number: '1.2-2' }}% del sueldo quincenal sujeto a cotización</p>
+      }
+
+      @if (r && !r.tiene_derecho) {
+        <p class="sp-sin-derecho" role="status">{{ r.mensaje }}</p>
+      }
+
+      <dl class="sp-datos">
+        <div><dt>Edad actual</dt><dd>{{ r ? r.edad + ' años' : '—' }}</dd></div>
+        <div>
+          <dt>Tiempo de cotización</dt>
+          <dd>
+            @if (r) {
+              {{ r.anios_servicio }} {{ r.anios_servicio === 1 ? 'año' : 'años' }},
+              {{ r.meses_servicio }} {{ r.meses_servicio === 1 ? 'mes' : 'meses' }} y
+              {{ r.dias_servicio }} {{ r.dias_servicio === 1 ? 'día' : 'días' }}
+            } @else { — }
+          </dd>
+        </div>
+        <div>
+          <dt>Tipo de pensión</dt>
+          <dd>
+            @if (r) {
+              <span>{{ regimenes[r.regimen] ?? r.regimen }}</span>
+              <span class="sp-codigo">Régimen {{ r.regimen }}</span>
+            } @else { — }
+          </dd>
+        </div>
+        @if (r?.referencia) {
+          <div><dt>Referencia legal</dt><dd>{{ r!.referencia }}</dd></div>
+        }
+      </dl>
+
+      <p class="sp-pie">
+        @if (r?.tiene_derecho) {
+          Al mes equivale a ${{ r!.monto_pension * 2 | number: '1.2-2' }} (dos quincenas).
+        } @else if (!r) {
+          Completa los datos para consultar tu estimación.
+        }
+      </p>
+    </section>
+  </div>
+
+  <!-- Aviso -->
+  <div class="sp-aviso" role="note">
+    <app-icono nombre="info" />
+    <p><strong>Importante:</strong> Esta simulación es informativa y no constituye un cálculo oficial de pensión.<br />
+      El monto final se determina por ISSEMyM al momento de tu trámite de pensión.</p>
+  </div>
+
+  <!-- Desplegables -->
+  <div class="sp-desplegables">
+    <details class="sp-desplegable">
+      <summary>¿Cómo se calcula? <app-icono nombre="abajo" /></summary>
+      <div class="sp-contenido">
+        <ol>
+          <li><strong>Antigüedad:</strong> años, meses y días desde tu fecha de ingreso hasta hoy. Si hay 6 meses y al menos 1 día de más, cuenta un año más.</li>
+          <li><strong>Régimen:</strong> tu fecha de ingreso indica qué ley te aplica (1969/1983, 1994, 2002 o la reforma de 2012) y qué edad y años de servicio pide.</li>
+          <li><strong>Tasa de reemplazo:</strong> del 40 % con 15 años al 95 % con 35 años (arts. 92 y 101). Con 30 años o más en las leyes anteriores a 2002, el 100 %.</li>
+          <li><strong>Sueldo de referencia diario:</strong> sueldo quincenal × {{ p.quincenas }} quincenas × {{ p.porcentaje_ssc }} % ÷ {{ p.dias }} días.</li>
+          <li><strong>Monto diario:</strong> sueldo de referencia × tasa. No puede ser menor que un salario mínimo (${{ p.minimo_diario | number: '1.2-2' }}) ni mayor que 12 (${{ p.tope_diario | number: '1.2-2' }}).</li>
+          <li><strong>Pensión quincenal:</strong> monto diario × 15.</li>
+        </ol>
+        <p class="sp-nota">
+          El simulador supone que trabajaste sin interrupciones desde tu fecha de ingreso y que tu sueldo no cambió de nivel
+          ni de rango en los últimos tres años. No considera las pensiones por inhabilitación o fallecimiento, la cuenta
+          individual ni los adeudos con el ISSEMyM.
+        </p>
+        <h3>Preguntas frecuentes</h3>
+        @for (q of preguntas; track q.pregunta) {
+          <p class="sp-pregunta"><strong>{{ q.pregunta }}</strong></p>
+          @for (t of q.respuesta; track $index) { <p class="sp-respuesta">{{ t }}</p> }
+        }
+      </div>
+    </details>
+    <details class="sp-desplegable">
+      <summary>Normativa y documentos de consulta <app-icono nombre="abajo" /></summary>
+      <div class="sp-contenido">
+        <ul>
+          @for (l of ligas; track l.url) {
+            <li><a [href]="l.url" target="_blank" rel="noopener">{{ l.texto }}<span class="vh"> (se abre en pestaña nueva)</span></a></li>
+          }
+        </ul>
+        <p class="sp-nota">
+          Para obtener una pensión por jubilación, edad y tiempo de servicio o edad avanzada, se debe cumplir con la edad
+          mínima de acuerdo con la Ley que aplica para cada caso. El resultado no es vinculatorio al trámite de solicitud de
+          pensión y no tiene validez alguna.
+        </p>
+      </div>
+    </details>
+  </div>
+</app-pagina-interior>
